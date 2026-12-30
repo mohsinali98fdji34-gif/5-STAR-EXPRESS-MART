@@ -1,0 +1,22 @@
+{
+  "name": "5 Stars Express Mart",
+  "short_name": "5 Stars Mart",
+  "description": "Premium 3D Grocery & Cafeteria Mobile App — Johar Town, Lahore",
+  "start_url": "/mobile",
+  "display": "standalone",
+  "background_color": "#064E3B",
+  "theme_color": "#064E3B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/images/cat-groceries.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/cat-cafeteria.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
