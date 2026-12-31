@@ -34,14 +34,8 @@ function PageFallback() {
 }
 
 export default function App() {
-  // Play the 3D intro video once per session so repeat visits/refreshes are instant
-  const [showIntro, setShowIntro] = useState(() => {
-    try {
-      return !sessionStorage.getItem('5sm_intro_seen');
-    } catch {
-      return false;
-    }
-  });
+  // Stay on the 3D loading screen until the user explicitly taps the Enter button
+  const [showIntro, setShowIntro] = useState(true);
 
   return (
     <MotionConfig reducedMotion="user">
