@@ -36,8 +36,9 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <TiltCard3D maxTilt={6} className="rounded-[2rem] bg-white p-3 shadow-3d border border-emerald-900/10">
               <img
-                src="/images/storefront-photo.png"
+                src="/images/storefront-photo.jpg"
                 alt="Real 5 Stars Express Mart and Cafeteria storefront in Johar Town, Lahore"
+                loading="lazy"
                 className="w-full h-72 sm:h-96 object-cover rounded-[1.5rem]"
               />
               <div className="mt-3 px-4 py-3 rounded-2xl bg-[#064E3B] text-white flex items-center justify-between text-xs sm:text-sm font-semibold">

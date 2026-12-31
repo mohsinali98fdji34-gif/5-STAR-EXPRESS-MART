@@ -61,8 +61,10 @@ export default function HomePage() {
           className="absolute inset-0"
         >
           <img
-            src="/images/storefront-photo.png"
+            src="/images/storefront-photo.jpg"
             alt="5 Stars Express Mart and Cafeteria real storefront in Johar Town, Lahore"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center lg:object-right"
           />
         </motion.div>

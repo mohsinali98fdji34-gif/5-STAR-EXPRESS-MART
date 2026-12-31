@@ -71,8 +71,10 @@ export default function MobileHero4D() {
         className="relative w-full h-full preserve-3d will-change-transform"
       >
         <motion.img
-          src="/images/mobile-hero-4d.png"
+          src="/images/mobile-hero-4d.jpg"
           alt="5 Stars Express Mart Storefront"
+          fetchPriority="high"
+          decoding="async"
           animate={{ scale: [1, 1.022, 1] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
           className="w-full h-full object-fill select-none pointer-events-none block"
