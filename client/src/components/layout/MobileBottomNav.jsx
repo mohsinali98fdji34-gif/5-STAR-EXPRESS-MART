@@ -8,7 +8,7 @@ export default function MobileBottomNav() {
 
   const items = [
     { to: '/mobile', label: 'Home', icon: Home },
-    { to: '/products', label: 'Wishlist', icon: Heart },
+    { to: '/categories', label: 'Wishlist', icon: Heart },
     { to: '/cart', label: 'Orders', icon: ShoppingBag, badge: itemCount },
     { to: '/account', label: 'Profile', icon: User },
   ];

@@ -24,9 +24,7 @@ import { products, formatPKR } from '../../data/products';
 
 const navLinks = [
   { to: '/', label: 'Home', icon: Home },
-  { to: '/products', label: 'Products', icon: ShoppingBag },
   { to: '/categories', label: 'Categories', icon: Grid2X2 },
-  { to: '/cafeteria', label: 'Cafeteria', icon: Coffee },
   { to: '/about', label: 'About Us', icon: Info },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];

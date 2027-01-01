@@ -12,10 +12,8 @@ import ScrollToTop from './components/layout/ScrollToTop';
 
 // Lazy-load pages so initial Vercel load is blazing fast
 const HomePage = lazy(() => import('./pages/HomePage'));
-const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ProductDetailsPage = lazy(() => import('./pages/ProductDetailsPage'));
 const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
-const CafeteriaPage = lazy(() => import('./pages/CafeteriaPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage'));
@@ -46,10 +44,8 @@ export default function App() {
                   <Suspense fallback={<PageFallback />}>
                     <Routes>
                       <Route path="/" element={<HomePage />} />
-                      <Route path="/products" element={<ProductsPage />} />
                       <Route path="/product/:slug" element={<ProductDetailsPage />} />
                       <Route path="/categories" element={<CategoriesPage />} />
-                      <Route path="/cafeteria" element={<CafeteriaPage />} />
                       <Route path="/cart" element={<CartPage />} />
                       <Route path="/checkout" element={<CheckoutPage />} />
                       <Route path="/order-confirmation" element={<OrderConfirmationPage />} />

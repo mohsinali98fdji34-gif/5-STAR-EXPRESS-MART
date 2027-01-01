@@ -28,11 +28,11 @@ import { products, formatPKR } from '../data/products';
 import { useCart } from '../context/CartContext';
 
 const storyCategories = [
-  { id: 'groceries', label: 'Groceries', image: '/images/cat-groceries.png', to: '/products?category=groceries', bg: 'bg-[#EEF6F0]' },
-  { id: 'snacks-beverages', label: 'Snacks', image: '/images/cat-snacks.png', to: '/products?category=snacks-beverages', bg: 'bg-[#FDF5E7]' },
-  { id: 'household', label: 'Household', image: '/images/cat-household.png', to: '/products?category=household', bg: 'bg-[#EDF5F7]' },
-  { id: 'personal-care', label: 'Personal', image: '/images/cat-personal-care.png', to: '/products?category=personal-care', bg: 'bg-[#F3F1F8]' },
-  { id: 'bakery', label: 'Bakery', image: '/images/cat-bakery.png', to: '/products?category=bakery', bg: 'bg-[#FBF2E8]' },
+  { id: 'groceries', label: 'Groceries', image: '/images/cat-groceries.png', to: '/categories', bg: 'bg-[#EEF6F0]' },
+  { id: 'snacks-beverages', label: 'Snacks', image: '/images/cat-snacks.png', to: '/categories', bg: 'bg-[#FDF5E7]' },
+  { id: 'household', label: 'Household', image: '/images/cat-household.png', to: '/categories', bg: 'bg-[#EDF5F7]' },
+  { id: 'personal-care', label: 'Personal', image: '/images/cat-personal-care.png', to: '/categories', bg: 'bg-[#F3F1F8]' },
+  { id: 'bakery', label: 'Bakery', image: '/images/cat-bakery.png', to: '/categories', bg: 'bg-[#FBF2E8]' },
 ];
 
 function LuxuryMobileHome({ isFramed = false }) {

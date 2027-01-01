@@ -54,9 +54,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-emerald-100/80">
               {[
                 { to: '/', label: 'Home' },
-                { to: '/products', label: 'All Products' },
                 { to: '/categories', label: 'Shop by Category' },
-                { to: '/cafeteria', label: '5 Stars Cafeteria' },
                 { to: '/about', label: 'About Us' },
                 { to: '/contact', label: 'Contact & Support' },
               ].map((l) => (
@@ -79,11 +77,10 @@ export default function Footer() {
                 ['household', 'Household'],
                 ['personal-care', 'Personal Care'],
                 ['bakery', 'Fresh Bakery'],
-                ['cafeteria', 'Cafeteria Menu'],
               ].map(([slug, label]) => (
                 <li key={slug}>
                   <Link
-                    to={slug === 'cafeteria' ? '/cafeteria' : `/products?category=${slug}`}
+                    to="/categories"
                     className="hover:text-[#FACC15] transition-colors"
                   >
                     {label}
