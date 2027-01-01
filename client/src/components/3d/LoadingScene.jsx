@@ -30,28 +30,16 @@ export default function LoadingScene({ onComplete }) {
         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-hidden bg-[#031F14] text-white"
       >
-        {/* Soft matched ambient blurred background so portrait phones have zero black bars */}
-        <img
-          src="/images/storefront-hd.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45"
-        />
-
-        {/* MAIN FULL-HD SHOP IMAGE — 100% crisp, bright, completely visible edge-to-edge */}
-        <motion.div
-          initial={{ opacity: 0.3, scale: 1.04 }}
+        {/* Fullscreen 1920x1080 Full HD Storefront Photo */}
+        <motion.img
+          src="/images/storefront-1080p.jpg"
+          alt="5 Stars Express Mart 1080p Full HD Storefront"
+          fetchPriority="high"
+          initial={{ opacity: 0.35, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          <img
-            src="/images/storefront-hd.jpg"
-            alt="5 Stars Express Mart Full HD Storefront"
-            fetchPriority="high"
-            className="w-full h-full object-contain sm:object-cover object-center drop-shadow-2xl"
-          />
-        </motion.div>
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
 
         {/* Subtle Light Bottom Fade ONLY behind button (shop stays bright & clear) */}
         <div
