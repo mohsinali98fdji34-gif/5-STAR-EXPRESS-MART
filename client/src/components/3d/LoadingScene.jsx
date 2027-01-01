@@ -30,15 +30,23 @@ export default function LoadingScene({ onComplete }) {
         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-hidden bg-[#031F14] text-white"
       >
-        {/* Fullscreen 1920x1080 Full HD Storefront Photo */}
+        {/* Subtle matched blurred backdrop for tall portrait screens */}
+        <img
+          src="/images/storefront-1080p.jpg"
+          alt=""
+          aria-hidden="true"
+          className="sm:hidden absolute inset-0 w-full h-full object-cover object-[72%_25%] scale-110 blur-xl opacity-50"
+        />
+
+        {/* Fullscreen 1920x1080 Full HD Storefront Photo — pulled back so full shop board is clearly visible */}
         <motion.img
           src="/images/storefront-1080p.jpg"
           alt="5 Stars Express Mart 1080p Full HD Storefront"
           fetchPriority="high"
-          initial={{ opacity: 0.35, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0.35, scale: 1 }}
+          animate={{ opacity: 1, scale: 0.96 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-contain sm:object-cover object-[center_42%] sm:object-[center_35%]"
         />
 
         {/* Subtle Light Bottom Fade ONLY behind button (shop stays bright & clear) */}
