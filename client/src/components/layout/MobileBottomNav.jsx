@@ -14,17 +14,17 @@ export default function MobileBottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-safe bg-[#031F14]/35 backdrop-blur-2xl border-t border-white/25 shadow-[0_-10px_30px_rgba(0,0,0,0.25)]">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-safe bg-white/96 backdrop-blur-xl border-t border-emerald-900/10 shadow-[0_-8px_24px_rgba(6,78,59,0.08)]">
       <div className="px-3 pt-2.5 pb-2.5 grid grid-cols-4 gap-2.5">
         {items.map(({ to, label, icon: Icon, badge }) => (
           <NavLink
             key={label}
             to={to}
             className={({ isActive }) =>
-              `relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl backdrop-blur-xl transition-all duration-200 active:scale-95 ${
+              `relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl transition-all duration-200 active:scale-95 ${
                 isActive
-                  ? 'bg-emerald-400/28 border border-[#FACC15]/85 text-[#FFE100] shadow-[0_0_18px_rgba(250,204,21,0.32),inset_0_1px_2px_rgba(255,255,255,0.65)]'
-                  : 'bg-white/12 border border-white/30 text-white shadow-[0_6px_16px_rgba(0,0,0,0.24),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:bg-white/20'
+                  ? 'bg-emerald-50 border border-[#16A34A] text-[#006837] shadow-sm'
+                  : 'bg-neutral-50 border border-neutral-200/80 text-neutral-600 hover:bg-emerald-50/50 hover:text-[#006837]'
               }`
             }
           >
@@ -32,19 +32,19 @@ export default function MobileBottomNav() {
               <>
                 <div className="relative">
                   <Icon
-                    className={`w-6 h-6 drop-shadow-sm ${
-                      isActive ? 'text-[#FFE100] stroke-[2.5]' : 'text-white stroke-[2.2]'
+                    className={`w-6 h-6 ${
+                      isActive ? 'text-[#006837] stroke-[2.5]' : 'text-neutral-600 stroke-[2.1]'
                     }`}
                   />
                   {badge > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#FACC15] text-[#052E16] text-[9.5px] font-black flex items-center justify-center border border-[#064E3B]">
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#16A34A] text-white text-[9.5px] font-black flex items-center justify-center border border-white">
                       {badge}
                     </span>
                   )}
                 </div>
                 <span
-                  className={`text-[11.5px] leading-none tracking-tight drop-shadow-sm ${
-                    isActive ? 'font-extrabold text-[#FFE100]' : 'font-bold text-white'
+                  className={`text-[11.5px] leading-none tracking-tight ${
+                    isActive ? 'font-extrabold text-[#006837]' : 'font-bold text-neutral-700'
                   }`}
                 >
                   {label}

@@ -23,7 +23,6 @@ import {
   Minimize2,
 } from 'lucide-react';
 import MobileHero4D from '../components/3d/MobileHero4D';
-import LiveWallpaper4D from '../components/3d/LiveWallpaper4D';
 import { categories } from '../data/categories';
 import { products, formatPKR } from '../data/products';
 import { useCart } from '../context/CartContext';
@@ -64,16 +63,13 @@ function LuxuryMobileHome({ isFramed = false }) {
 
   return (
     <div
-      className={`relative flex flex-col bg-[#031E14] text-white select-none ${
+      className={`relative flex flex-col bg-white text-[#052E16] select-none ${
         isFramed ? 'h-full w-full overflow-hidden rounded-[44px]' : 'min-h-screen w-full'
       }`}
     >
-      {/* Live 4D Moving Green Motion-Graphics Wallpaper */}
-      <LiveWallpaper4D />
-
       {/* iOS Status Bar inside Desktop Titanium Frame */}
       {isFramed && (
-        <div className="relative z-40 flex items-center justify-between px-7 pt-3 pb-1 text-white text-[13px] font-bold shrink-0 bg-black/15 backdrop-blur-md">
+        <div className="relative z-40 flex items-center justify-between px-7 pt-3 pb-1 text-[#052E16] text-[13px] font-bold shrink-0 bg-white">
           <span>9:41</span>
           <div className="w-[104px] h-[28px] bg-black rounded-full flex items-center justify-end pr-2.5">
             <div className="w-2.5 h-2.5 rounded-full bg-[#1a2233]" />
@@ -100,14 +96,14 @@ function LuxuryMobileHome({ isFramed = false }) {
                   navigate('/products');
                 }
               }}
-              className="relative z-[1] flex items-center w-full rounded-full bg-[#042417]/88 backdrop-blur-xl"
+              className="relative z-[1] flex items-center w-full rounded-full bg-white"
             >
               <input
                 type="text"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search for products..."
-                className="w-full h-11 pl-4 pr-13 rounded-full bg-transparent text-[13.5px] font-medium text-white placeholder:text-emerald-200/75 focus:outline-none"
+                className="w-full h-11 pl-4 pr-13 rounded-full bg-transparent text-[13.5px] font-medium text-[#052E16] placeholder:text-neutral-400 focus:outline-none"
               />
               <button
                 type="submit"
@@ -147,7 +143,7 @@ function LuxuryMobileHome({ isFramed = false }) {
                     />
                   )}
                 </div>
-                <span className="text-[11px] font-bold text-white drop-shadow-sm leading-tight">
+                <span className="text-[11px] font-bold text-[#052E16] leading-tight">
                   {cat.label}
                 </span>
               </button>
@@ -214,11 +210,11 @@ function LuxuryMobileHome({ isFramed = false }) {
         )}
       </AnimatePresence>
 
-      {/* 7. True Crystal Liquid-Glass Bottom Navigation Bar */}
+      {/* 7. Clean White Bottom Navigation Bar */}
       <nav
         className={`${
           isFramed ? 'absolute' : 'fixed'
-        } bottom-0 left-0 right-0 z-30 bg-[#031F14]/35 backdrop-blur-2xl border-t border-white/25 shadow-[0_-10px_30px_rgba(0,0,0,0.25)] px-3 pt-2.5 ${
+        } bottom-0 left-0 right-0 z-30 bg-white/96 backdrop-blur-xl border-t border-emerald-900/10 shadow-[0_-8px_24px_rgba(6,78,59,0.08)] px-3 pt-2.5 ${
           isFramed ? 'pb-4' : 'pb-safe pb-3'
         }`}
       >
@@ -237,27 +233,27 @@ function LuxuryMobileHome({ isFramed = false }) {
                   setActiveTab(id);
                   if (to) navigate(to);
                 }}
-                className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl backdrop-blur-xl transition-all duration-200 active:scale-95 ${
+                className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl transition-all duration-200 active:scale-95 ${
                   active
-                    ? 'bg-emerald-400/28 border border-[#FACC15]/85 text-[#FFE100] shadow-[0_0_18px_rgba(250,204,21,0.32),inset_0_1px_2px_rgba(255,255,255,0.65)]'
-                    : 'bg-white/12 border border-white/30 text-white shadow-[0_6px_16px_rgba(0,0,0,0.24),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:bg-white/20'
+                    ? 'bg-emerald-50 border border-[#16A34A] text-[#006837] shadow-sm'
+                    : 'bg-neutral-50 border border-neutral-200/80 text-neutral-600 hover:bg-emerald-50/50 hover:text-[#006837]'
                 }`}
               >
                 <div className="relative">
                   <Icon
-                    className={`w-6 h-6 drop-shadow-sm ${
-                      active ? 'text-[#FFE100] stroke-[2.5]' : 'text-white stroke-[2.2]'
+                    className={`w-6 h-6 ${
+                      active ? 'text-[#006837] stroke-[2.5]' : 'text-neutral-600 stroke-[2.1]'
                     }`}
                   />
                   {badge > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#FACC15] text-[#052E16] text-[9.5px] font-black flex items-center justify-center border border-[#064E3B]">
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#16A34A] text-white text-[9.5px] font-black flex items-center justify-center border border-white">
                       {badge}
                     </span>
                   )}
                 </div>
                 <span
-                  className={`text-[11.5px] leading-none tracking-tight drop-shadow-sm ${
-                    active ? 'font-extrabold text-[#FFE100]' : 'font-bold text-white'
+                  className={`text-[11.5px] leading-none tracking-tight ${
+                    active ? 'font-extrabold text-[#006837]' : 'font-bold text-neutral-700'
                   }`}
                 >
                   {label}
@@ -266,7 +262,7 @@ function LuxuryMobileHome({ isFramed = false }) {
             );
           })}
         </div>
-        {isFramed && <div className="w-28 h-1 rounded-full bg-white/70 mx-auto mt-3" />}
+        {isFramed && <div className="w-28 h-1 rounded-full bg-black/80 mx-auto mt-3" />}
       </nav>
     </div>
   );
@@ -292,7 +288,7 @@ export default function MobileAppPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F2F6F3] via-[#E8F2EC] to-[#DDECE2] py-6 sm:py-10 px-4 flex flex-col items-center justify-center relative overflow-hidden">
       {/* On Real Phones: full-width native view */}
-      <div className="md:hidden fixed inset-0 z-[140] bg-[#031E14] overflow-y-auto">
+      <div className="md:hidden fixed inset-0 z-[140] bg-white overflow-y-auto">
         <LuxuryMobileHome isFramed={false} />
       </div>
 
