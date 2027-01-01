@@ -117,16 +117,36 @@ function FoodpandaStyleMobile({ isFramed = false }) {
 
       {/* Scrollable Feed */}
       <div className={`flex-1 ${isFramed ? 'overflow-y-auto no-scrollbar' : ''} pb-24`}>
-        {/* 1. Vibrant Emerald Curved Hero Header (Foodpanda Layout) */}
-        <section className="relative bg-gradient-to-br from-[#064E3B] via-[#006837] to-[#16A34A] text-white pt-3 pb-7 px-4 overflow-hidden">
-          {/* Ambient Light Shapes */}
-          <div className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#FACC15]/20 blur-3xl" />
+        {/* 1. Vibrant Emerald Curved Hero Header with Full-Bleed Storefront Background */}
+        <section className="relative text-white pt-3 pb-10 px-4 overflow-hidden bg-[#064E3B] min-h-[250px] flex flex-col justify-between">
+          {/* Full-Background Storefront Photo */}
+          <img
+            src="/images/storefront-photo.jpg"
+            alt="5 Stars Express Mart Storefront"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-right scale-[1.03]"
+          />
+
+          {/* Smooth Emerald Gradient Overlay so text pops while shop sign shines clearly */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(98deg, rgba(4,47,34,0.92) 0%, rgba(6,78,59,0.78) 38%, rgba(0,104,55,0.34) 68%, rgba(4,47,34,0.16) 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#064E3B]/80 via-[#064E3B]/40 to-transparent"
+          />
 
           {/* Top Location & Wishlist Row */}
           <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
             <button
               onClick={() => navigate('/contact')}
-              className="inline-flex items-center gap-1.5 text-left"
+              className="inline-flex items-center gap-1.5 text-left drop-shadow"
             >
               <MapPin className="w-4 h-4 text-[#FACC15] shrink-0" />
               <span className="font-display font-bold text-[14px] text-white">
@@ -152,7 +172,7 @@ function FoodpandaStyleMobile({ isFramed = false }) {
           {/* Full-Width Pure White Search Pill */}
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="relative z-10 mb-5"
+            className="relative z-10 mb-6"
           >
             <Search className="w-4 h-4 text-neutral-500 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
@@ -160,44 +180,32 @@ function FoodpandaStyleMobile({ isFramed = false }) {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search 5 Stars Express Mart"
-              className="w-full h-11 pl-11 pr-4 rounded-full bg-white text-[13.5px] font-medium text-[#052E16] placeholder:text-neutral-500 shadow-[0_6px_18px_rgba(0,0,0,0.14)] focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
+              className="w-full h-11 pl-11 pr-4 rounded-full bg-white/95 backdrop-blur-md text-[13.5px] font-medium text-[#052E16] placeholder:text-neutral-500 shadow-[0_6px_18px_rgba(0,0,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
             />
           </form>
 
-          {/* Promo Headline + Storefront Visual */}
-          <div className="relative z-10 flex items-center justify-between gap-2">
-            <div className="max-w-[60%] space-y-2">
-              <h1 className="font-display font-black text-[20px] leading-[1.18] tracking-tight drop-shadow-sm">
-                Make 2027 fresh with up to{' '}
-                <span className="text-[#FACC15]">30% off</span> daily deals!
-              </h1>
-              <button
-                onClick={() => navigate('/categories')}
-                className="inline-flex items-center gap-1 text-[12.5px] font-extrabold text-white underline underline-offset-4 hover:text-[#FACC15] transition-colors"
-              >
-                Order now <ChevronRight className="w-3.5 h-3.5 stroke-[3]" />
-              </button>
-            </div>
-
-            <div className="relative w-32 h-24 shrink-0">
-              <img
-                src="/images/mobile-hero-4d.jpg"
-                alt="5 Stars Express Mart"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-full object-cover rounded-2xl border-2 border-white/60 shadow-lg"
-              />
-              <span className="absolute -top-2 -right-1 px-2 py-0.5 rounded-full bg-[#FACC15] text-[#052E16] text-[9px] font-black uppercase shadow-sm">
-                5★ Deal
-              </span>
-            </div>
+          {/* Promo Headline Over Full-Bleed Storefront */}
+          <div className="relative z-10 max-w-[74%] space-y-2 pb-1">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#052E16] text-[10px] font-black uppercase tracking-wider shadow-sm">
+              5★ Express Deal
+            </span>
+            <h1 className="font-display font-black text-[22px] leading-[1.16] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+              Make 2027 fresh with up to{' '}
+              <span className="text-[#FACC15]">30% off</span> daily deals!
+            </h1>
+            <button
+              onClick={() => navigate('/categories')}
+              className="inline-flex items-center gap-1 text-[13px] font-extrabold text-white underline underline-offset-4 hover:text-[#FACC15] transition-colors drop-shadow"
+            >
+              Order now <ChevronRight className="w-4 h-4 stroke-[3]" />
+            </button>
           </div>
 
           {/* Smooth Curved Bottom Edge */}
           <svg
             viewBox="0 0 420 20"
             preserveAspectRatio="none"
-            className="absolute -bottom-px left-0 right-0 w-full h-4 pointer-events-none"
+            className="absolute -bottom-px left-0 right-0 w-full h-4 pointer-events-none z-10"
           >
             <path d="M0,18 Q210,0 420,18 L420,20 L0,20 Z" fill="#F1F8F3" />
           </svg>
