@@ -3,9 +3,9 @@
   "short_name": "5 Stars Mart",
   "description": "Premium 3D Grocery & Cafeteria Mobile App — Johar Town, Lahore",
   "start_url": "/mobile",
-  "display": "standalone",
-  "background_color": "#064E3B",
-  "theme_color": "#064E3B",
+  "display": "fullscreen",
+  "background_color": "#0284C7",
+  "theme_color": "#0284C7",
   "orientation": "portrait",
   "icons": [
     {

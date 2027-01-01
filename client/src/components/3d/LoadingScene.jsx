@@ -126,20 +126,21 @@ export default function LoadingScene({ onComplete }) {
         animate={phase === 'opening' ? { y: '-100%', opacity: 0.95 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.68, 0, 0.22, 1] }}
         onClick={handleOpen}
-        className="fixed inset-0 z-[200] w-screen h-[100dvh] overflow-hidden bg-[#064E3B] cursor-pointer select-none"
+        style={{ height: '100lvh', minHeight: '100dvh' }}
+        className="fixed top-0 left-0 right-0 bottom-0 z-[200] w-screen overflow-hidden bg-transparent cursor-pointer select-none"
       >
-        {/* Full-HD 9:16 Poster — fits ALL 4 CORNERS edge-to-edge on mobile */}
+        {/* Full-HD 9:16 Poster — fills all 4 corners cleanly including under system bars */}
         <img
           src="/images/loading-poster-hd.jpg"
           alt="5 Stars Express Mart Full HD Poster"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-fill sm:object-contain sm:bg-[#042F22]"
+          className="absolute inset-0 w-full h-full object-cover sm:object-contain sm:bg-[#042F22]"
         />
 
-        {/* Crisp Floating Open Website Button positioned cleanly without covering logo or bottom icons */}
+        {/* Sleek Open Website Button tucked cleanly between cart wheels and bottom icons */}
         <div
           className="absolute inset-x-0 z-20 flex justify-center px-5"
-          style={{ bottom: 'max(6.2rem, calc(env(safe-area-inset-bottom) + 5.6rem))' }}
+          style={{ bottom: 'max(5.1rem, calc(env(safe-area-inset-bottom) + 4.8rem))' }}
         >
           <motion.button
             onClick={(e) => {
@@ -156,11 +157,11 @@ export default function LoadingScene({ onComplete }) {
               ],
             }}
             transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
-            className="h-12 px-7 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-sm tracking-wide inline-flex items-center gap-2.5 shadow-2xl"
+            className="h-11 px-6 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-sm tracking-wide inline-flex items-center gap-2 shadow-2xl"
           >
             <span>Open Website</span>
-            <span className="w-7 h-7 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center">
-              <ArrowRight className="w-4 h-4 stroke-[2.8]" />
+            <span className="w-6 h-6 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center">
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.8]" />
             </span>
           </motion.button>
         </div>
