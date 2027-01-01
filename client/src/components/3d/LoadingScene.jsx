@@ -1,105 +1,172 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-export default function LoadingScene({ onComplete }) {
-  const videoRef = useRef(null);
-  const [lifting, setLifting] = useState(false);
-  const [muted, setMuted] = useState(false);
+function playCelebrationPop() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, now + 0.05 + i * 0.05);
+      g.gain.setValueAtTime(0.1, now + 0.05 + i * 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.6 + i * 0.08);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(now + 0.05 + i * 0.05);
+      o.stop(now + 0.75 + i * 0.08);
+    });
+  } catch {
+    // ignore if audio unavailable
+  }
+}
+
+function ConfettiCanvas({ burst }) {
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = false;
-    v.volume = 1;
-    const playPromise = v.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => setMuted(false))
-        .catch(() => {
-          v.muted = true;
-          setMuted(true);
-          v.play().catch(() => {});
-        });
-    }
-  }, []);
+    if (!burst) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let rafId;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const toggleSound = (e) => {
-    e.stopPropagation();
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.muted) {
-      v.muted = false;
-      v.volume = 1;
-      v.play().catch(() => {});
-      setMuted(false);
-    } else {
-      v.muted = true;
-      setMuted(true);
-    }
-  };
+    const colors = ['#FACC15', '#FFE100', '#22C55E', '#16A34A', '#FFFFFF', '#F59E0B', '#EF4444'];
+    const cx = w * 0.5;
+    const cy = h * 0.55;
 
-  const triggerCurtainLift = () => {
-    if (lifting) return;
-    const v = videoRef.current;
-    if (v && v.muted) {
-      v.muted = false;
-      v.volume = 1;
-    }
-    setLifting(true);
-    setTimeout(() => {
-      if (v) v.pause();
-      onComplete?.();
-    }, 850);
+    const pieces = Array.from({ length: 100 }, (_, i) => {
+      const angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
+      const speed = 7 + Math.random() * 14;
+      return {
+        x: cx + (Math.random() - 0.5) * 40,
+        y: cy + (Math.random() - 0.5) * 20,
+        vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * (0.4 + Math.random() * 0.85),
+        vy: Math.sin(angle) * speed - 4,
+        gravity: 0.28 + Math.random() * 0.16,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.25,
+        size: 6 + Math.random() * 8,
+        color: colors[i % colors.length],
+        alpha: 1,
+      };
+    });
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rot += p.rotSpeed;
+        if (p.y > h + 40) p.alpha -= 0.05;
+        if (p.alpha > 0) alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+        ctx.restore();
+      }
+      if (alive) rafId = requestAnimationFrame(draw);
+    };
+    rafId = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(rafId);
+  }, [burst]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[220] w-full h-full"
+    />
+  );
+}
+
+export default function LoadingScene({ onComplete }) {
+  const [phase, setPhase] = useState('idle'); // 'idle' | 'opening'
+
+  const handleOpen = () => {
+    if (phase !== 'idle') return;
+    playCelebrationPop();
+    setPhase('opening');
+    setTimeout(() => onComplete?.(), 950);
   };
 
   return (
     <AnimatePresence>
       <motion.div
         initial={{ y: 0, opacity: 1 }}
-        animate={lifting ? { y: '-100%', opacity: 0.94 } : { y: 0, opacity: 1 }}
-        transition={{ duration: 0.85, ease: [0.65, 0, 0.25, 1] }}
-        onClick={triggerCurtainLift}
-        className="fixed inset-0 z-[200] w-screen h-[100dvh] flex items-center justify-center overflow-hidden bg-black cursor-pointer select-none"
+        animate={phase === 'opening' ? { y: '-100%', opacity: 0.95 } : { y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.68, 0, 0.22, 1] }}
+        onClick={handleOpen}
+        className="fixed inset-0 z-[200] w-screen h-[100dvh] overflow-hidden bg-[#064E3B] cursor-pointer select-none"
       >
-        {/* Crisp Fullscreen HD-Enhanced Video (contrast + vibrancy boost, edge-to-edge on mobile) */}
-        <video
-          ref={videoRef}
-          src="/videos/loading-hd.mp4"
-          autoPlay
-          playsInline
-          preload="auto"
-          onEnded={triggerCurtainLift}
-          className="absolute inset-0 w-full h-full object-cover sm:object-contain object-center"
-          style={{
-            filter: 'contrast(1.09) saturate(1.14) brightness(1.03)',
-            transform: 'translateZ(0)',
-          }}
+        {/* Full-HD 9:16 Poster — fits ALL 4 CORNERS edge-to-edge on mobile */}
+        <img
+          src="/images/loading-poster-hd.jpg"
+          alt="5 Stars Express Mart Full HD Poster"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-fill sm:object-contain sm:bg-[#042F22]"
         />
 
-        {/* Minimal Top-Right Sound Control Button */}
-        <button
-          onClick={toggleSound}
-          aria-label={muted ? 'Unmute video sound' : 'Mute video sound'}
-          style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
-          className={`absolute right-4 z-20 h-10 px-3.5 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-1.5 shadow-lg transition-all active:scale-95 ${
-            muted
-              ? 'bg-[#FACC15] border-white text-[#052E16]'
-              : 'bg-black/45 border-white/30 text-white hover:bg-black/65'
-          }`}
+        {/* Crisp Floating Open Website Button positioned cleanly without covering logo or bottom icons */}
+        <div
+          className="absolute inset-x-0 z-20 flex justify-center px-5"
+          style={{ bottom: 'max(6.2rem, calc(env(safe-area-inset-bottom) + 5.6rem))' }}
         >
-          {muted ? (
-            <>
-              <VolumeX className="w-4 h-4 stroke-[2.5]" />
-              <span>Tap for Sound</span>
-            </>
-          ) : (
-            <>
-              <Volume2 className="w-4 h-4 text-[#FACC15] stroke-[2.5]" />
-              <span>Sound On</span>
-            </>
-          )}
-        </button>
+          <motion.button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpen();
+            }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.94 }}
+            animate={{
+              boxShadow: [
+                '0 0 0 0 rgba(250, 204, 21, 0.65), 0 10px 26px rgba(0,0,0,0.45)',
+                '0 0 0 12px rgba(250, 204, 21, 0), 0 14px 32px rgba(0,0,0,0.55)',
+                '0 0 0 0 rgba(250, 204, 21, 0), 0 10px 26px rgba(0,0,0,0.45)',
+              ],
+            }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
+            className="h-12 px-7 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-sm tracking-wide inline-flex items-center gap-2.5 shadow-2xl"
+          >
+            <span>Open Website</span>
+            <span className="w-7 h-7 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center">
+              <ArrowRight className="w-4 h-4 stroke-[2.8]" />
+            </span>
+          </motion.button>
+        </div>
+
+        {/* Party Popper Confetti Explosion */}
+        <ConfettiCanvas burst={phase === 'opening'} />
       </motion.div>
     </AnimatePresence>
   );
