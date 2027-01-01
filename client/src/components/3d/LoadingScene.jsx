@@ -63,9 +63,9 @@ export default function LoadingScene({ onComplete }) {
         animate={lifting ? { y: '-100%', opacity: 0.92 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.85, ease: [0.65, 0, 0.25, 1] }}
         onClick={triggerCurtainLift}
-        className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-black cursor-pointer select-none"
+        className="fixed inset-0 z-[200] w-screen h-[100dvh] flex items-center justify-center overflow-hidden bg-black cursor-pointer select-none"
       >
-        {/* 100% Pure Unobstructed Fullscreen HD Video (plays once, then lifts curtain up) */}
+        {/* 100% Pure Unobstructed Fullscreen HD Video (edge-to-edge behind camera & bottom bar) */}
         <video
           ref={videoRef}
           src="/videos/loading-hd.mp4"
@@ -80,7 +80,8 @@ export default function LoadingScene({ onComplete }) {
         <button
           onClick={toggleSound}
           aria-label={muted ? 'Unmute video sound' : 'Mute video sound'}
-          className={`absolute top-5 right-5 z-20 h-10 px-3.5 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-1.5 shadow-lg transition-all active:scale-95 ${
+          style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
+          className={`absolute right-4 z-20 h-10 px-3.5 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-1.5 shadow-lg transition-all active:scale-95 ${
             muted
               ? 'bg-[#FACC15] border-white text-[#052E16]'
               : 'bg-black/45 border-white/30 text-white hover:bg-black/65'

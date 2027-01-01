@@ -97,7 +97,7 @@ function FoodpandaStyleMobile({ isFramed = false }) {
   return (
     <div
       className={`relative flex flex-col bg-white text-[#052E16] select-none ${
-        isFramed ? 'h-full w-full overflow-hidden rounded-[44px]' : 'min-h-screen w-full'
+        isFramed ? 'h-full w-full overflow-hidden rounded-[44px]' : 'min-h-[100dvh] w-full'
       }`}
     >
       {/* iOS Status Bar (Desktop Frame Only) */}
@@ -118,7 +118,10 @@ function FoodpandaStyleMobile({ isFramed = false }) {
       {/* Scrollable Feed */}
       <div className={`flex-1 ${isFramed ? 'overflow-y-auto no-scrollbar' : ''} pb-24`}>
         {/* 1. Vibrant Emerald Curved Hero Header with Full-Bleed Storefront Background */}
-        <section className="relative text-white pt-3 pb-10 px-4 overflow-hidden bg-[#064E3B] min-h-[250px] flex flex-col justify-between">
+        <section
+          className="relative text-white pb-10 px-4 overflow-hidden bg-[#064E3B] min-h-[260px] flex flex-col justify-between"
+          style={{ paddingTop: isFramed ? '0.75rem' : 'max(0.75rem, env(safe-area-inset-top))' }}
+        >
           {/* Full-Background Storefront Photo */}
           <img
             src="/images/storefront-photo.jpg"
@@ -462,8 +465,8 @@ export default function MobileAppPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F2F6F3] via-[#E8F2EC] to-[#DDECE2] py-6 sm:py-10 px-4 flex flex-col items-center justify-center relative overflow-hidden">
-      {/* Real Phone Fullscreen Native Experience */}
-      <div className="md:hidden fixed inset-0 z-[140] bg-white overflow-y-auto">
+      {/* Real Phone Fullscreen Native Experience (Zero top/bottom borders) */}
+      <div className="md:hidden fixed inset-0 w-screen h-[100dvh] z-[140] bg-[#064E3B] overflow-y-auto no-scrollbar">
         <FoodpandaStyleMobile isFramed={false} />
       </div>
 

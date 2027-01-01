@@ -16,8 +16,14 @@
     letter-spacing: -0.02em;
   }
 
+  html,
   body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
     overflow-x: hidden;
+    background-color: #064E3B;
   }
 }
 
