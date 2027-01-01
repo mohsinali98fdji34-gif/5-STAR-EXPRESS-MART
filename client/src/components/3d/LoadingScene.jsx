@@ -126,15 +126,15 @@ export default function LoadingScene({ onComplete }) {
         animate={phase === 'opening' ? { y: '-100%', opacity: 0.95 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.68, 0, 0.22, 1] }}
         onClick={handleOpen}
-        style={{ top: 0, left: 0, right: 0, bottom: 0, height: '100dvh', minHeight: '100lvh' }}
-        className="fixed inset-0 z-[200] w-screen overflow-hidden bg-black cursor-pointer select-none"
+        style={{ height: '100lvh', minHeight: '100dvh' }}
+        className="fixed top-0 left-0 right-0 bottom-0 z-[200] w-screen overflow-hidden bg-transparent cursor-pointer select-none"
       >
-        {/* Full-HD 9:16 Poster — oversized slightly at bottom to eliminate any bottom strip */}
+        {/* Full-HD 9:16 Poster — fills all 4 corners cleanly including under system bars */}
         <img
           src="/images/loading-poster-hd.jpg"
           alt="5 Stars Express Mart Full HD Poster"
           fetchPriority="high"
-          className="absolute inset-x-0 top-0 -bottom-6 w-full h-[calc(100%+24px)] object-cover object-bottom scale-[1.03] sm:object-contain sm:inset-0 sm:h-full sm:scale-100 sm:bg-[#042F22]"
+          className="absolute inset-0 w-full h-full object-cover sm:object-contain sm:bg-[#042F22]"
         />
 
         {/* Sleek Open Website Button tucked cleanly between cart wheels and bottom icons */}
