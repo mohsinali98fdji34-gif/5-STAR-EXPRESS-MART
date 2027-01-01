@@ -1,25 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Sparkles, MapPin } from 'lucide-react';
-import BrandLogo from '../ui/BrandLogo';
+import { ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
 
 export default function LoadingScene({ onComplete }) {
-  const [stage, setStage] = useState(0); // 0 = Shop HD reveal, 1 = Logo, 2 = Open Website button
+  const videoRef = useRef(null);
   const [leaving, setLeaving] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [soundBlocked, setSoundBlocked] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setStage(1), 1300);
-    const t2 = setTimeout(() => setStage(2), 2400);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    const v = videoRef.current;
+    if (!v) return;
+
+    // Try autoplay WITH sound first; if browser blocks unmuted autoplay, fallback to muted + unmute prompt
+    v.muted = false;
+    v.volume = 1;
+    const playPromise = v.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setMuted(false);
+          setSoundBlocked(false);
+        })
+        .catch(() => {
+          v.muted = true;
+          setMuted(true);
+          setSoundBlocked(true);
+          v.play().catch(() => {});
+        });
+    }
   }, []);
+
+  const toggleSound = (e) => {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.muted) {
+      v.muted = false;
+      v.volume = 1;
+      v.play().catch(() => {});
+      setMuted(false);
+      setSoundBlocked(false);
+    } else {
+      v.muted = true;
+      setMuted(true);
+    }
+  };
 
   const handleEnter = () => {
     if (leaving) return;
+    const v = videoRef.current;
+    if (v) v.pause();
     setLeaving(true);
-    setTimeout(() => onComplete?.(), 420);
+    setTimeout(() => onComplete?.(), 380);
   };
 
   return (
@@ -27,101 +60,87 @@ export default function LoadingScene({ onComplete }) {
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: leaving ? 0 : 1, scale: leaving ? 1.03 : 1 }}
-        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-hidden bg-[#031F14] text-white"
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        onClick={() => {
+          // Clicking anywhere on screen unlocks sound if browser blocked autoplay
+          if (soundBlocked) {
+            const v = videoRef.current;
+            if (v) {
+              v.muted = false;
+              v.volume = 1;
+              v.play().catch(() => {});
+              setMuted(false);
+              setSoundBlocked(false);
+            }
+          }
+        }}
+        className="fixed inset-0 z-[200] flex flex-col items-center justify-end overflow-hidden bg-black"
       >
-        {/* Subtle matched blurred backdrop for tall portrait screens */}
-        <img
-          src="/images/storefront-1080p.jpg"
-          alt=""
-          aria-hidden="true"
-          className="sm:hidden absolute inset-0 w-full h-full object-cover object-[72%_25%] scale-110 blur-xl opacity-50"
+        {/* Fullscreen Edge-to-Edge HD Video with Sound */}
+        <video
+          ref={videoRef}
+          src="/videos/loading-hd.mp4"
+          autoPlay
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
-        {/* Fullscreen 1920x1080 Full HD Storefront Photo — pulled back so full shop board is clearly visible */}
-        <motion.img
-          src="/images/storefront-1080p.jpg"
-          alt="5 Stars Express Mart 1080p Full HD Storefront"
-          fetchPriority="high"
-          initial={{ opacity: 0.35, scale: 1 }}
-          animate={{ opacity: 1, scale: 0.96 }}
-          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 w-full h-full object-contain sm:object-cover object-[center_42%] sm:object-[center_35%]"
-        />
-
-        {/* Subtle Light Bottom Fade ONLY behind button (shop stays bright & clear) */}
+        {/* Subtle bottom contrast gradient only for button legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#021C13]/90 via-[#021C13]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
         />
 
-        {/* Top Location Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="relative z-20 mt-7 px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/25 text-xs font-bold tracking-wider uppercase text-white inline-flex items-center gap-1.5 shadow-lg"
+        {/* Top-Right Sound Control Button */}
+        <button
+          onClick={toggleSound}
+          aria-label={muted ? 'Unmute video sound' : 'Mute video sound'}
+          className={`absolute top-5 right-5 z-20 h-11 px-4 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-2 shadow-lg transition-all active:scale-95 ${
+            muted
+              ? 'bg-[#FACC15] border-white text-[#052E16] animate-pulse'
+              : 'bg-black/50 border-white/30 text-white hover:bg-black/70'
+          }`}
         >
-          <MapPin className="w-3.5 h-3.5 text-[#FACC15]" />
-          5 Stars Express Mart • Johar Town, Lahore
-        </motion.div>
-
-        {/* Bottom Logo + Delayed Golden Open Website Button */}
-        <div className="relative z-20 w-full px-5 pb-10 sm:pb-14 flex flex-col items-center text-center gap-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={stage >= 1 ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center"
-          >
-            <BrandLogo variant="dark" size="lg" className="drop-shadow-[0_6px_20px_rgba(0,0,0,0.75)]" />
-          </motion.div>
-
-          {stage < 2 && (
-            <div className="w-48 h-1.5 rounded-full bg-white/25 overflow-hidden backdrop-blur-sm">
-              <motion.div
-                initial={{ width: '0%' }}
-                animate={{ width: '100%' }}
-                transition={{ duration: 2.3, ease: 'easeInOut' }}
-                className="h-full rounded-full bg-gradient-to-r from-[#22C55E] via-[#FACC15] to-[#FFE100]"
-              />
-            </div>
+          {muted ? (
+            <>
+              <VolumeX className="w-4 h-4 stroke-[2.5]" />
+              <span>Tap for Sound</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="w-4 h-4 text-[#FACC15] stroke-[2.5]" />
+              <span>Sound On</span>
+            </>
           )}
+        </button>
 
-          <AnimatePresence>
-            {stage >= 2 && (
-              <motion.button
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  boxShadow: [
-                    '0 0 0 0 rgba(250, 204, 21, 0.6), 0 12px 28px rgba(0,0,0,0.45)',
-                    '0 0 0 14px rgba(250, 204, 21, 0), 0 16px 34px rgba(0,0,0,0.55)',
-                    '0 0 0 0 rgba(250, 204, 21, 0), 0 12px 28px rgba(0,0,0,0.45)',
-                  ],
-                }}
-                exit={{ opacity: 0 }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.94 }}
-                transition={{
-                  opacity: { duration: 0.4 },
-                  y: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-                  scale: { duration: 0.4 },
-                  boxShadow: { duration: 2.0, repeat: Infinity, ease: 'easeOut' },
-                }}
-                onClick={handleEnter}
-                className="h-14 px-9 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-base sm:text-lg tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer"
-              >
-                <Sparkles className="w-5 h-5 text-[#064E3B] shrink-0" />
-                <span>Open Website</span>
-                <span className="w-8 h-8 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center shrink-0">
-                  <ArrowRight className="w-4 h-4 stroke-[2.8]" />
-                </span>
-              </motion.button>
-            )}
-          </AnimatePresence>
+        {/* Bottom Golden Open Website Button */}
+        <div className="relative z-20 pb-10 sm:pb-14 px-5 flex flex-col items-center gap-2.5">
+          <motion.button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleEnter();
+            }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.94 }}
+            animate={{
+              boxShadow: [
+                '0 0 0 0 rgba(250, 204, 21, 0.55), 0 12px 30px rgba(0,0,0,0.5)',
+                '0 0 0 14px rgba(250, 204, 21, 0), 0 16px 36px rgba(0,0,0,0.6)',
+                '0 0 0 0 rgba(250, 204, 21, 0), 0 12px 30px rgba(0,0,0,0.5)',
+              ],
+            }}
+            transition={{ duration: 2.0, repeat: Infinity, ease: 'easeOut' }}
+            className="h-14 px-9 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-base sm:text-lg tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <Sparkles className="w-5 h-5 text-[#064E3B] shrink-0" />
+            <span>Open Website</span>
+            <span className="w-8 h-8 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center shrink-0">
+              <ArrowRight className="w-4 h-4 stroke-[2.8]" />
+            </span>
+          </motion.button>
         </div>
       </motion.div>
     </AnimatePresence>
