@@ -1,31 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 export default function LoadingScene({ onComplete }) {
   const videoRef = useRef(null);
-  const [leaving, setLeaving] = useState(false);
+  const [lifting, setLifting] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [soundBlocked, setSoundBlocked] = useState(false);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
 
-    // Try autoplay WITH sound first; if browser blocks unmuted autoplay, fallback to muted + unmute prompt
+    // Try autoplay WITH sound first; fallback to muted if browser blocks unmuted autoplay
     v.muted = false;
     v.volume = 1;
     const playPromise = v.play();
     if (playPromise !== undefined) {
       playPromise
-        .then(() => {
-          setMuted(false);
-          setSoundBlocked(false);
-        })
+        .then(() => setMuted(false))
         .catch(() => {
           v.muted = true;
           setMuted(true);
-          setSoundBlocked(true);
           v.play().catch(() => {});
         });
     }
@@ -40,67 +35,55 @@ export default function LoadingScene({ onComplete }) {
       v.volume = 1;
       v.play().catch(() => {});
       setMuted(false);
-      setSoundBlocked(false);
     } else {
       v.muted = true;
       setMuted(true);
     }
   };
 
-  const handleEnter = () => {
-    if (leaving) return;
+  // Cinematic curtain-lift UP reveal ("kapra upar jaye")
+  const triggerCurtainLift = () => {
+    if (lifting) return;
     const v = videoRef.current;
-    if (v) v.pause();
-    setLeaving(true);
-    setTimeout(() => onComplete?.(), 380);
+    if (v && v.muted) {
+      v.muted = false;
+      v.volume = 1;
+    }
+    setLifting(true);
+    setTimeout(() => {
+      if (v) v.pause();
+      onComplete?.();
+    }, 850);
   };
 
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: leaving ? 0 : 1, scale: leaving ? 1.03 : 1 }}
-        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-        onClick={() => {
-          // Clicking anywhere on screen unlocks sound if browser blocked autoplay
-          if (soundBlocked) {
-            const v = videoRef.current;
-            if (v) {
-              v.muted = false;
-              v.volume = 1;
-              v.play().catch(() => {});
-              setMuted(false);
-              setSoundBlocked(false);
-            }
-          }
-        }}
-        className="fixed inset-0 z-[200] flex flex-col items-center justify-end overflow-hidden bg-black"
+        initial={{ y: 0, opacity: 1 }}
+        animate={lifting ? { y: '-100%', opacity: 0.92 } : { y: 0, opacity: 1 }}
+        transition={{ duration: 0.85, ease: [0.65, 0, 0.25, 1] }}
+        onClick={triggerCurtainLift}
+        className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-black cursor-pointer select-none"
       >
-        {/* Fullscreen Edge-to-Edge HD Video with Sound */}
+        {/* 100% Pure Unobstructed Fullscreen HD Video (plays once, then lifts curtain up) */}
         <video
           ref={videoRef}
           src="/videos/loading-hd.mp4"
           autoPlay
-          loop
           playsInline
           preload="auto"
+          onEnded={triggerCurtainLift}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
-        {/* Subtle bottom contrast gradient only for button legibility */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
-        />
-
-        {/* Top-Right Sound Control Button */}
+        {/* Minimal Top-Right Sound Control Button */}
         <button
           onClick={toggleSound}
           aria-label={muted ? 'Unmute video sound' : 'Mute video sound'}
-          className={`absolute top-5 right-5 z-20 h-11 px-4 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-2 shadow-lg transition-all active:scale-95 ${
+          className={`absolute top-5 right-5 z-20 h-10 px-3.5 rounded-full backdrop-blur-md border text-xs font-bold inline-flex items-center gap-1.5 shadow-lg transition-all active:scale-95 ${
             muted
-              ? 'bg-[#FACC15] border-white text-[#052E16] animate-pulse'
-              : 'bg-black/50 border-white/30 text-white hover:bg-black/70'
+              ? 'bg-[#FACC15] border-white text-[#052E16]'
+              : 'bg-black/45 border-white/30 text-white hover:bg-black/65'
           }`}
         >
           {muted ? (
@@ -115,33 +98,6 @@ export default function LoadingScene({ onComplete }) {
             </>
           )}
         </button>
-
-        {/* Bottom Golden Open Website Button */}
-        <div className="relative z-20 pb-10 sm:pb-14 px-5 flex flex-col items-center gap-2.5">
-          <motion.button
-            onClick={(e) => {
-              e.stopPropagation();
-              handleEnter();
-            }}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.94 }}
-            animate={{
-              boxShadow: [
-                '0 0 0 0 rgba(250, 204, 21, 0.55), 0 12px 30px rgba(0,0,0,0.5)',
-                '0 0 0 14px rgba(250, 204, 21, 0), 0 16px 36px rgba(0,0,0,0.6)',
-                '0 0 0 0 rgba(250, 204, 21, 0), 0 12px 30px rgba(0,0,0,0.5)',
-              ],
-            }}
-            transition={{ duration: 2.0, repeat: Infinity, ease: 'easeOut' }}
-            className="h-14 px-9 rounded-full bg-gradient-to-r from-[#FACC15] via-[#FFE100] to-[#EAB308] border-2 border-white text-[#052E16] font-display font-black text-base sm:text-lg tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer"
-          >
-            <Sparkles className="w-5 h-5 text-[#064E3B] shrink-0" />
-            <span>Open Website</span>
-            <span className="w-8 h-8 rounded-full bg-[#064E3B] text-[#FFE100] flex items-center justify-center shrink-0">
-              <ArrowRight className="w-4 h-4 stroke-[2.8]" />
-            </span>
-          </motion.button>
-        </div>
       </motion.div>
     </AnimatePresence>
   );
